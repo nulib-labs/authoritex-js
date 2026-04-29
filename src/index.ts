@@ -28,12 +28,6 @@ import {
   FASTUniformTitleAuthority
 } from "./authorities/fast.js";
 import { GeoNamesAuthority } from "./authorities/geonames.js";
-import {
-  GettyAATAuthority,
-  GettyAuthority,
-  GettyTGNAuthority,
-  GettyULANAuthority
-} from "./authorities/getty.js";
 import { HomosaurusAuthority } from "./authorities/homosaurus.js";
 import {
   LOCAuthority,
@@ -75,8 +69,6 @@ export class AuthoritexClient {
 
     const http = new FetchHttpRequester(options.fetchImpl);
     const authorities: Authority[] = [];
-    const authorityFor = (id: string): Authority | undefined =>
-      authorities.find((authority) => authority.canResolve(id));
 
     authorities.push(
       new FASTCorporateNameAuthority(http),
@@ -88,10 +80,6 @@ export class AuthoritexClient {
       new FASTUniformTitleAuthority(http),
       new FASTAuthority(http),
       new GeoNamesAuthority(options.geonamesUsername, http),
-      new GettyAATAuthority(http),
-      new GettyTGNAuthority(http),
-      new GettyULANAuthority(http),
-      new GettyAuthority(authorityFor, http),
       new HomosaurusAuthority(http),
       new LOCGenreFormsAuthority(http),
       new LOCLanguagesAuthority(http),

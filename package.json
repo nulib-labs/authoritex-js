@@ -1,6 +1,6 @@
 {
   "name": "@nulib/authoritex-js",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript client for searching and fetching controlled vocabulary authority terms.",
   "license": "MIT",
   "type": "module",

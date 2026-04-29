@@ -1,6 +1,6 @@
 # @nulib/authoritex-js
 
-TypeScript client for searching and fetching normalized authority records across FAST, Library of Congress, Getty vocabularies, GeoNames, Homosaurus, and related sources.
+TypeScript client for searching and fetching normalized authority records across FAST, Library of Congress, GeoNames, Homosaurus, and related sources.
 
 - npm: `@nulib/authoritex-js`
 - repo: <https://github.com/nulib-labs/authoritex-js>
@@ -229,10 +229,6 @@ const authority: Authority = {
 - `fast-topical`
 - `fast-uniform-title`
 - `geonames`
-- `aat`
-- `tgn`
-- `ulan`
-- `getty`
 - `homosaurus`
 - `lclang`
 - `lcnaf`
