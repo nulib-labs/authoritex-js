@@ -283,7 +283,7 @@ function App() {
           <div className="stat-card">
             <span className="stat-label">Authorities loaded</span>
             <strong>{authorityRows.length}</strong>
-            <span>FAST, LOC, GeoNames, Homosaurus, and more in one place.</span>
+            <span>FAST, LOC, Getty, GeoNames, and more in one place.</span>
           </div>
 
           <div className="stat-card stat-card-active">

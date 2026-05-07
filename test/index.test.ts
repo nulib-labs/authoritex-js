@@ -55,6 +55,28 @@ describe("index module helpers", () => {
     expect(client.authorityFor("https://example.com/unknown")).toBeUndefined();
   });
 
+  it("routes generic Getty fetches through the matching subauthority", async () => {
+    const client = new authoritex.AuthoritexClient();
+    const genericGetty = client.authorities().find(({ code }) => code === "getty")?.authority;
+    const aat = client.authorities().find(({ code }) => code === "aat")?.authority;
+    const record: AuthorityRecord = {
+      id: "http://vocab.getty.edu/aat/300011914",
+      label: "etching",
+      qualified_label: "etching",
+      hint: null,
+      variants: [],
+      related: {}
+    };
+
+    expect(genericGetty).toBeDefined();
+    expect(aat).toBeDefined();
+
+    const fetchSpy = vi.spyOn(aat!, "fetch").mockResolvedValue(record);
+
+    await expect(genericGetty!.fetch("aat:300011914")).resolves.toEqual(record);
+    expect(fetchSpy).toHaveBeenCalledWith("aat:300011914");
+  });
+
   it("returns the fetched record when redirect is requested without a replacement id", async () => {
     const fixture = makeAuthority({});
     const client = new authoritex.AuthoritexClient({ authorities: [fixture.authority] });
