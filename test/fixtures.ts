@@ -70,6 +70,47 @@ export const LOC_SEARCH_JSON = JSON.stringify({
   ]
 });
 
+export const GETTY_FETCH_XML = `
+<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+  <results>
+    <result>
+      <binding name='s'><uri>http://vocab.getty.edu/ulan/500447664</uri></binding>
+      <binding name='name'><literal>Palmer, Potter</literal></binding>
+      <binding name='hint'><literal>American businessman, 1826-1902</literal></binding>
+      <binding name='variants'><literal>Potter Palmer|P. Palmer</literal></binding>
+    </result>
+  </results>
+</sparql>
+`;
+
+export const GETTY_TGN_FETCH_XML = `
+<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+  <results>
+    <result>
+      <binding name='s'><uri>http://vocab.getty.edu/tgn/2236134</uri></binding>
+      <binding name='name'><literal>Chicago River</literal></binding>
+      <binding name='hint'><literal>Cook, Illinois, United States, North and Central America, World</literal></binding>
+      <binding name='variants'><literal></literal></binding>
+    </result>
+  </results>
+</sparql>
+`;
+
+export const GETTY_SEARCH_XML = `
+<?xml version='1.0' encoding='UTF-8'?>
+<sparql xmlns='http://www.w3.org/2005/sparql-results#'>
+  <results>
+    <result>
+      <binding name='s'><uri>http://vocab.getty.edu/ulan/500311625</uri></binding>
+      <binding name='name'><literal>Museum of Modern Art</literal></binding>
+      <binding name='hint'><literal>Union List of Artist Names</literal></binding>
+    </result>
+  </results>
+</sparql>
+`;
+
 export const GEONAMES_FETCH_JSON = JSON.stringify({
   geonameId: 4299276,
   name: "Louisville",

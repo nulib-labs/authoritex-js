@@ -7,6 +7,7 @@ import { request as httpsRequest } from "node:https";
 const ALLOWED_PROXY_HOSTS = new Set([
   "id.loc.gov",
   "fast.oclc.org",
+  "vocab.getty.edu",
   "api.homosaurus.org",
   "api.geonames.org",
   "sws.geonames.org"
